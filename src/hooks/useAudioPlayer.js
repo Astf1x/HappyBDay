@@ -101,7 +101,7 @@ export function useAudioPlayer(src) {
     audio.muted = nextMuted
     setMuted(nextMuted)
 
-    // Если громкость была выкручена в ноль, возвращаем комфортные 25%.
+    // При снятии mute восстанавливаем ненулевую громкость.
     if (!nextMuted && audio.volume === 0) {
       audio.volume = DEFAULT_VOLUME
       setVolumeState(DEFAULT_VOLUME)

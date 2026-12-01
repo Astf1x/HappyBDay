@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Music2, Pause, Play, Volume1, Volume2, VolumeX, X } from 'lucide-react'
+import { ChevronDown, Music2, Pause, Play, Volume1, Volume2, VolumeX, X } from 'lucide-react'
 import './MusicPlayer.css'
 
 function formatTime(seconds) {
@@ -12,17 +12,22 @@ function formatTime(seconds) {
 
 export default function MusicPlayer({ player, title, artist }) {
   const [expanded, setExpanded] = useState(false)
-  const [dismissed, setDismissed] = useState(false)
+  const [autoPreview, setAutoPreview] = useState(true)
+  const [volumeExpanded, setVolumeExpanded] = useState(false)
+  const volumeId = useId()
+  const volumeButtonRef = useRef(null)
 
   useEffect(() => {
-    if (!player.isPlaying || dismissed) return
+    if (!player.isPlaying || !autoPreview) return
 
+    // Автосворачивание действует только до первого взаимодействия с плеером.
     setExpanded(true)
-    // Показываем мини-плеер при старте, но через несколько секунд
-    // сворачиваем в аккуратную кнопку, чтобы не закрывать контент.
-    const timer = setTimeout(() => setExpanded(false), 3500)
+    const timer = setTimeout(() => {
+      setExpanded(false)
+      setAutoPreview(false)
+    }, 3500)
     return () => clearTimeout(timer)
-  }, [dismissed, player.isPlaying])
+  }, [autoPreview, player.isPlaying])
 
   if (player.error && !import.meta.env.DEV) return null
 
@@ -40,7 +45,7 @@ export default function MusicPlayer({ player, title, artist }) {
         className={`music-orb ${player.isPlaying ? 'is-playing' : ''}`}
         onClick={() => {
           setExpanded(true)
-          setDismissed(false)
+          setAutoPreview(false)
         }}
         aria-label="Открыть музыкальный плеер"
         title={`${title} — ${artist}`}
@@ -65,6 +70,8 @@ export default function MusicPlayer({ player, title, artist }) {
       className="music-player"
       role="region"
       aria-label="Музыкальный плеер"
+      onFocus={() => setAutoPreview(false)}
+      onPointerDown={() => setAutoPreview(false)}
       initial={{ opacity: 0, y: 14, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -97,7 +104,8 @@ export default function MusicPlayer({ player, title, artist }) {
             className="music-player__collapse"
             onClick={() => {
               setExpanded(false)
-              setDismissed(true)
+              setAutoPreview(false)
+              setVolumeExpanded(false)
             }}
             aria-label="Свернуть плеер"
             title="Свернуть"
@@ -151,28 +159,54 @@ export default function MusicPlayer({ player, title, artist }) {
               </span>
             </div>
 
-            <div className="music-player__volume">
+            <div
+              className="music-player__volume"
+              onKeyDown={(event) => {
+                if (event.key !== 'Escape' || !volumeExpanded) return
+                event.stopPropagation()
+                setVolumeExpanded(false)
+                volumeButtonRef.current?.focus()
+              }}
+            >
               <button
+                ref={volumeButtonRef}
                 type="button"
-                className="music-player__mute"
-                onClick={player.toggleMute}
-                aria-label={player.muted ? 'Включить звук' : 'Выключить звук'}
-                aria-pressed={player.muted}
+                className="music-player__volume-button"
+                onClick={() => {
+                  setAutoPreview(false)
+                  setVolumeExpanded((open) => !open)
+                }}
+                aria-label="Настройки громкости"
+                aria-expanded={volumeExpanded}
+                aria-controls={volumeId}
               >
                 <VolumeIcon size={17} />
+                <ChevronDown size={12} aria-hidden="true" />
               </button>
 
-              <input
-                className="music-player__volume-slider"
-                type="range"
-                min="0"
-                max="1"
-                step="0.01"
-                value={player.muted ? 0 : player.volume}
-                onChange={(event) => player.setVolume(event.target.value)}
-                style={{ '--volume': `${Math.round(volume * 100)}%` }}
-                aria-label="Громкость"
-              />
+              <div id={volumeId} className="music-player__volume-panel" hidden={!volumeExpanded}>
+                <input
+                  className="music-player__volume-slider"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={volume}
+                  onChange={(event) => player.setVolume(event.target.value)}
+                  style={{ '--volume': `${Math.round(volume * 100)}%` }}
+                  aria-label="Громкость"
+                  aria-valuetext={`${Math.round(volume * 100)}%`}
+                />
+                <button
+                  type="button"
+                  className="music-player__mute"
+                  onClick={player.toggleMute}
+                  aria-label="Без звука"
+                  aria-pressed={player.muted}
+                >
+                  <VolumeX size={16} />
+                </button>
+              </div>
             </div>
           </>
         )}

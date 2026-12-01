@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// В разработке открываемся с корня, на GitHub Pages — по пути репозитория.
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   plugins: [react()],
-  base: command === 'serve' ? '/' : '/HappyBDay/',
-}))
+  // Относительные URL позволяют разместить сборку в любом каталоге GitHub Pages.
+  base: './',
+})
