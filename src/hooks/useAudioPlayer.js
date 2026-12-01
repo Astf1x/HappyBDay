@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-const DEFAULT_VOLUME = 0.25
+const DEFAULT_VOLUME = 0.3
+const VOLUME_SCALE = 0.1
 
 export function useAudioPlayer(src) {
   const audioRef = useRef(null)
@@ -15,7 +16,7 @@ export function useAudioPlayer(src) {
     const audio = audioRef.current
     if (!audio) return
 
-    audio.volume = DEFAULT_VOLUME
+    audio.volume = DEFAULT_VOLUME * VOLUME_SCALE
 
     const onTimeUpdate = () => setCurrentTime(audio.currentTime || 0)
     const onDuration = () => {
@@ -103,7 +104,7 @@ export function useAudioPlayer(src) {
 
     // При снятии mute восстанавливаем ненулевую громкость.
     if (!nextMuted && audio.volume === 0) {
-      audio.volume = DEFAULT_VOLUME
+      audio.volume = DEFAULT_VOLUME * VOLUME_SCALE
       setVolumeState(DEFAULT_VOLUME)
     }
   }, [])
@@ -116,9 +117,9 @@ export function useAudioPlayer(src) {
 
     const audio = audioRef.current
     if (!audio) return
-    audio.volume = next
 
-    // Движение ползунка само по себе включает звук.
+    audio.volume = next * VOLUME_SCALE
+
     if (next > 0 && audio.muted) {
       audio.muted = false
       setMuted(false)

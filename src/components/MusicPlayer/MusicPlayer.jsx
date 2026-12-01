@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronDown, Music2, Pause, Play, Volume1, Volume2, VolumeX, X } from 'lucide-react'
+import { Music2, Pause, Play, Volume1, Volume2, VolumeX } from 'lucide-react'
 import './MusicPlayer.css'
 
 function formatTime(seconds) {
@@ -110,7 +110,20 @@ export default function MusicPlayer({ player, title, artist }) {
             aria-label="Свернуть плеер"
             title="Свернуть"
           >
-            <X size={15} />
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
           </button>
         </div>
 
@@ -152,61 +165,66 @@ export default function MusicPlayer({ player, title, artist }) {
                     <Play size={15} fill="currentColor" />
                   )}
                 </button>
+
+                <div
+                  className="music-player__volume"
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Escape' || !volumeExpanded) return
+                    event.stopPropagation()
+                    setVolumeExpanded(false)
+                    volumeButtonRef.current?.focus()
+                  }}
+                >
+                  <button
+                    ref={volumeButtonRef}
+                    type="button"
+                    className="music-player__volume-button"
+                    onClick={() => {
+                      setAutoPreview(false)
+                      setVolumeExpanded((open) => !open)
+                    }}
+                    aria-label="Настройки громкости"
+                    aria-expanded={volumeExpanded}
+                    aria-controls={volumeId}
+                    title="Громкость"
+                  >
+                    <VolumeIcon size={16} />
+                  </button>
+
+                  <div
+                    id={volumeId}
+                    className={`music-player__volume-panel ${volumeExpanded ? 'is-open' : ''}`}
+                  >
+                    <input
+                      className="music-player__volume-slider"
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      value={volume}
+                      onChange={(event) => player.setVolume(event.target.value)}
+                      style={{ '--volume': `${Math.round(volume * 100)}%` }}
+                      aria-label="Громкость"
+                      aria-valuetext={`${Math.round(volume * 100)}%`}
+                      tabIndex={volumeExpanded ? 0 : -1}
+                    />
+                    <button
+                      type="button"
+                      className="music-player__mute"
+                      onClick={player.toggleMute}
+                      aria-label="Без звука"
+                      aria-pressed={player.muted}
+                      tabIndex={volumeExpanded ? 0 : -1}
+                    >
+                      <VolumeX size={15} />
+                    </button>
+                  </div>
+                </div>
               </div>
 
               <span className="music-player__time">
                 {formatTime(player.duration)}
               </span>
-            </div>
-
-            <div
-              className="music-player__volume"
-              onKeyDown={(event) => {
-                if (event.key !== 'Escape' || !volumeExpanded) return
-                event.stopPropagation()
-                setVolumeExpanded(false)
-                volumeButtonRef.current?.focus()
-              }}
-            >
-              <button
-                ref={volumeButtonRef}
-                type="button"
-                className="music-player__volume-button"
-                onClick={() => {
-                  setAutoPreview(false)
-                  setVolumeExpanded((open) => !open)
-                }}
-                aria-label="Настройки громкости"
-                aria-expanded={volumeExpanded}
-                aria-controls={volumeId}
-              >
-                <VolumeIcon size={17} />
-                <ChevronDown size={12} aria-hidden="true" />
-              </button>
-
-              <div id={volumeId} className="music-player__volume-panel" hidden={!volumeExpanded}>
-                <input
-                  className="music-player__volume-slider"
-                  type="range"
-                  min="0"
-                  max="1"
-                  step="0.01"
-                  value={volume}
-                  onChange={(event) => player.setVolume(event.target.value)}
-                  style={{ '--volume': `${Math.round(volume * 100)}%` }}
-                  aria-label="Громкость"
-                  aria-valuetext={`${Math.round(volume * 100)}%`}
-                />
-                <button
-                  type="button"
-                  className="music-player__mute"
-                  onClick={player.toggleMute}
-                  aria-label="Без звука"
-                  aria-pressed={player.muted}
-                >
-                  <VolumeX size={16} />
-                </button>
-              </div>
             </div>
           </>
         )}
