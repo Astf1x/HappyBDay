@@ -4,56 +4,40 @@ import { ArrowLeft, Mail, Sparkles, Wind } from 'lucide-react'
 import { config } from '../../config'
 import GradientButton from '../UI/GradientButton'
 import { celebrate } from '../../utils/celebrate'
+import cakeBg from './cake_bg.png'
 import './Cake.css'
 
-const CANDLE_COLORS = ['#8fa8f5', '#f7a8c4', '#e6bf7a', '#b58fe0', '#9dccf6']
-
-// Свечи ставим рядами: так на торте они не сливаются в огненные пятна
-// и каждую из 19 свечей видно отдельно — и на десктопе, и на телефоне.
-// Ширина рядов повторяет овал верхушки: крайние ряды чуть уже центрального.
-const CANDLE_ROWS = [
-  { y: 21, xs: [14.5, 28.7, 42.9, 57.1, 71.3, 85.5] },
-  { y: 50, xs: [6, 20.7, 35.3, 50, 64.7, 79.3, 94] },
-  { y: 79, xs: [14.5, 28.7, 42.9, 57.1, 71.3, 85.5] },
+// Координаты фитильков на картинке cake_bg.png в процентах от её размера.
+// Сняты попиксельно с исходника (1379 × 768), поэтому огоньки садятся
+// ровно на свечи при любом масштабе картинки.
+const CANDLE_POINTS = [
+  { x: 50.38, y: 46.24 },
+  { x: 48.03, y: 47.11 },
+  { x: 52.66, y: 48.12 },
+  { x: 45.42, y: 48.88 },
+  { x: 55.95, y: 50.34 },
+  { x: 48.54, y: 50.39 },
+  { x: 42.62, y: 51.12 },
+  { x: 50.36, y: 52.21 },
+  { x: 46.0, y: 52.6 },
+  { x: 59.25, y: 52.7 },
+  { x: 53.96, y: 52.99 },
+  { x: 39.79, y: 53.03 },
+  { x: 57.86, y: 54.82 },
+  { x: 43.1, y: 55.34 },
+  { x: 50.86, y: 55.34 },
+  { x: 55.36, y: 56.78 },
+  { x: 47.01, y: 57.97 },
+  { x: 52.81, y: 58.62 },
+  { x: 50.07, y: 60.04 },
 ]
 
-function buildCandleLayout(count) {
-  const positions = []
-
-  for (const row of CANDLE_ROWS) {
-    for (const x of row.xs) {
-      if (positions.length >= count) return positions
-      positions.push({ x, y: row.y })
-    }
-  }
-
-  return positions
-}
-
-function SpiderEmblem() {
-  return (
-    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
-      <g fill="#181318">
-        <ellipse cx="32" cy="36" rx="7.4" ry="11.6" />
-        <circle cx="32" cy="22" r="5" />
-        <g fill="none" stroke="#181318" strokeWidth="3.2" strokeLinecap="round">
-          <path d="M27 29c-5-1-9-4-12-9" />
-          <path d="M26 34c-6 0-11-2-15-6" />
-          <path d="M26 39c-6 2-11 1-16-2" />
-          <path d="M27 44c-5 3-9 7-11 12" />
-          <path d="M37 29c5-1 9-4 12-9" />
-          <path d="M38 34c6 0 11-2 15-6" />
-          <path d="M38 39c6 2 11 1 16-2" />
-          <path d="M37 44c5 3 9 7 11 12" />
-        </g>
-      </g>
-    </svg>
-  )
-}
-
 export default function Cake({ onBack, onNext }) {
-  const total = Math.max(1, config.cake?.candles ?? 19)
-  const layout = useMemo(() => buildCandleLayout(total), [total])
+  const total = Math.max(
+    1,
+    Math.min(config.cake?.candles ?? 19, CANDLE_POINTS.length),
+  )
+  const layout = useMemo(() => CANDLE_POINTS.slice(0, total), [total])
 
   const [lit, setLit] = useState(() => Array(total).fill(true))
   const [smoking, setSmoking] = useState(() => new Set())
@@ -62,7 +46,7 @@ export default function Cake({ onBack, onNext }) {
 
   const litRef = useRef(lit)
   const finishedRef = useRef(false)
-  const topRef = useRef(null)
+  const photoRef = useRef(null)
   const candleRefs = useRef([])
   const timersRef = useRef([])
 
@@ -117,8 +101,8 @@ export default function Cake({ onBack, onNext }) {
 
   const blowAt = useCallback(
     (clientX, clientY) => {
-      const top = topRef.current
-      if (!top) return
+      const photo = photoRef.current
+      if (!photo) return
 
       let nearest = -1
       let minDistance = Infinity
@@ -139,8 +123,8 @@ export default function Cake({ onBack, onNext }) {
         }
       }
 
-      const topRect = top.getBoundingClientRect()
-      const threshold = Math.max(24, topRect.width * 0.055)
+      const photoRect = photo.getBoundingClientRect()
+      const threshold = Math.max(26, photoRect.width * 0.05)
 
       if (nearest !== -1 && minDistance <= threshold) {
         extinguish(nearest)
@@ -232,53 +216,14 @@ export default function Cake({ onBack, onNext }) {
         >
           <div className="cake__glow" aria-hidden="true" />
 
-          <div className="cake__cake">
-            <div className="cake__plate" aria-hidden="true" />
-
-            <div className="cake__tier" aria-hidden="true">
-              <svg
-                className="cake__web"
-                viewBox="0 0 520 150"
-                preserveAspectRatio="none"
-                focusable="false"
-              >
-                <g
-                  fill="none"
-                  stroke="#1b1216"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  opacity="0.26"
-                >
-                  <path d="M260 66 0 8" />
-                  <path d="M260 66 104 0" />
-                  <path d="M260 66 208 0" />
-                  <path d="M260 66 312 0" />
-                  <path d="M260 66 416 0" />
-                  <path d="M260 66 520 8" />
-                  <path d="M260 66 520 142" />
-                  <path d="M260 66 416 150" />
-                  <path d="M260 66 312 150" />
-                  <path d="M260 66 208 150" />
-                  <path d="M260 66 104 150" />
-                  <path d="M260 66 0 142" />
-                  <ellipse cx="260" cy="66" rx="74" ry="40" />
-                  <ellipse cx="260" cy="66" rx="146" ry="78" />
-                  <ellipse cx="260" cy="66" rx="218" ry="116" />
-                  <ellipse cx="260" cy="66" rx="290" ry="154" />
-                </g>
-              </svg>
-
-              <span className="cake__shine" />
-
-              <span className="cake__emblem">
-                <SpiderEmblem />
-              </span>
-
-              <span className="cake__plaque">{config.name}</span>
-            </div>
-
-            <div className="cake__top" ref={topRef}>
-              <div className="cake__top-web" aria-hidden="true" />
+          <div className="cake__scene">
+            <div className="cake__photo" ref={photoRef}>
+              <img
+                className="cake__photo-img"
+                src={cakeBg}
+                alt=""
+                draggable={false}
+              />
 
               {layout.map((position, index) => (
                 <button
@@ -297,21 +242,19 @@ export default function Cake({ onBack, onNext }) {
                   style={{
                     left: `${position.x}%`,
                     top: `${position.y}%`,
-                    '--candle-color': CANDLE_COLORS[index % CANDLE_COLORS.length],
                     '--flame-delay': `${(index % 9) * 0.12}s`,
-                    zIndex: Math.round(position.y),
+                    zIndex: Math.round(position.y * 10),
                   }}
                   onClick={(event) => {
-                    event.stopPropagation()
-                    extinguish(index)
+                    // Указатель уже обработан на сцене (blowAt). Здесь только
+                    // клавиатура и скринридеры — у них click идёт с detail 0.
+                    if (event.detail === 0) extinguish(index)
                   }}
                   aria-label={`Свеча ${index + 1}${lit[index] ? '' : ', погашена'}`}
                   aria-pressed={!lit[index]}
                 >
                   <span className="cake__smoke" />
                   <span className="cake__flame" />
-                  <span className="cake__wick" />
-                  <span className="cake__stick" />
                 </button>
               ))}
             </div>

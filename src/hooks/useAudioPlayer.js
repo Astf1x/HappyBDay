@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+const DEFAULT_VOLUME = 0.25
+
 export function useAudioPlayer(src) {
   const audioRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [duration, setDuration] = useState(0)
   const [currentTime, setCurrentTime] = useState(0)
+  const [volume, setVolumeState] = useState(DEFAULT_VOLUME)
   const [muted, setMuted] = useState(false)
   const [error, setError] = useState(false)
 
@@ -12,7 +15,7 @@ export function useAudioPlayer(src) {
     const audio = audioRef.current
     if (!audio) return
 
-    audio.volume = 0.65
+    audio.volume = DEFAULT_VOLUME
 
     const onTimeUpdate = () => setCurrentTime(audio.currentTime || 0)
     const onDuration = () => {
@@ -49,6 +52,7 @@ export function useAudioPlayer(src) {
     setIsPlaying(false)
     setDuration(0)
     setCurrentTime(0)
+    setVolumeState(DEFAULT_VOLUME)
     setError(false)
   }, [src])
 
@@ -92,8 +96,33 @@ export function useAudioPlayer(src) {
   const toggleMute = useCallback(() => {
     const audio = audioRef.current
     if (!audio) return
-    audio.muted = !audio.muted
-    setMuted(audio.muted)
+
+    const nextMuted = !audio.muted
+    audio.muted = nextMuted
+    setMuted(nextMuted)
+
+    // Если громкость была выкручена в ноль, возвращаем комфортные 25%.
+    if (!nextMuted && audio.volume === 0) {
+      audio.volume = DEFAULT_VOLUME
+      setVolumeState(DEFAULT_VOLUME)
+    }
+  }, [])
+
+  const setVolume = useCallback((value) => {
+    const next = Math.min(1, Math.max(0, Number(value)))
+    if (!Number.isFinite(next)) return
+
+    setVolumeState(next)
+
+    const audio = audioRef.current
+    if (!audio) return
+    audio.volume = next
+
+    // Движение ползунка само по себе включает звук.
+    if (next > 0 && audio.muted) {
+      audio.muted = false
+      setMuted(false)
+    }
   }, [])
 
   return {
@@ -101,6 +130,7 @@ export function useAudioPlayer(src) {
     isPlaying,
     duration,
     currentTime,
+    volume,
     muted,
     error,
     play,
@@ -108,5 +138,6 @@ export function useAudioPlayer(src) {
     toggle,
     seek,
     toggleMute,
+    setVolume,
   }
 }

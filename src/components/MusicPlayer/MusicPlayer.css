@@ -294,6 +294,56 @@
   color: var(--blue-600);
 }
 
+.music-player__volume {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1px;
+}
+
+.music-player__mute {
+  flex-shrink: 0;
+}
+
+.music-player__volume-slider {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    var(--blue-500) 0%,
+    var(--periwinkle) var(--volume),
+    rgba(139, 190, 235, 0.3) var(--volume),
+    rgba(139, 190, 235, 0.3) 100%
+  );
+}
+
+.music-player__volume-slider::-webkit-slider-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--blue-600);
+  box-shadow: 0 1px 4px rgba(53, 99, 150, 0.3);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.music-player__volume-slider::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--blue-600);
+  box-shadow: 0 1px 4px rgba(53, 99, 150, 0.3);
+}
+
 .music-player__error {
   color: #b05a76;
   font-size: 0.68rem;

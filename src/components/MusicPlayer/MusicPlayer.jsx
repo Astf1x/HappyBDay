@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Music2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react'
+import { Music2, Pause, Play, Volume1, Volume2, VolumeX, X } from 'lucide-react'
 import './MusicPlayer.css'
 
 function formatTime(seconds) {
@@ -29,6 +29,9 @@ export default function MusicPlayer({ player, title, artist }) {
   const percent = player.duration
     ? Math.min(100, (player.currentTime / player.duration) * 100)
     : 0
+
+  const volume = player.muted ? 0 : player.volume
+  const VolumeIcon = volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2
 
   if (!expanded) {
     return (
@@ -141,27 +144,35 @@ export default function MusicPlayer({ player, title, artist }) {
                     <Play size={15} fill="currentColor" />
                   )}
                 </button>
-
-                <button
-                  type="button"
-                  className="music-player__mute"
-                  onClick={player.toggleMute}
-                  aria-label={
-                    player.muted ? 'Включить звук' : 'Выключить звук'
-                  }
-                  aria-pressed={player.muted}
-                >
-                  {player.muted ? (
-                    <VolumeX size={17} />
-                  ) : (
-                    <Volume2 size={17} />
-                  )}
-                </button>
               </div>
 
               <span className="music-player__time">
                 {formatTime(player.duration)}
               </span>
+            </div>
+
+            <div className="music-player__volume">
+              <button
+                type="button"
+                className="music-player__mute"
+                onClick={player.toggleMute}
+                aria-label={player.muted ? 'Включить звук' : 'Выключить звук'}
+                aria-pressed={player.muted}
+              >
+                <VolumeIcon size={17} />
+              </button>
+
+              <input
+                className="music-player__volume-slider"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value={player.muted ? 0 : player.volume}
+                onChange={(event) => player.setVolume(event.target.value)}
+                style={{ '--volume': `${Math.round(volume * 100)}%` }}
+                aria-label="Громкость"
+              />
             </div>
           </>
         )}
