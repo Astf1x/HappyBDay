@@ -53,16 +53,19 @@ public/music/ocean-eyes.mp3
 
 ## GitHub Pages
 
-1. Создай репозиторий на GitHub. Для GitHub Free он должен быть публичным;
-   публикация из приватного репозитория требует подходящего платного тарифа.
-2. В Settings → Pages → Build and deployment выбери **GitHub Actions**.
-3. Отправь ветку `main` на GitHub. Workflow соберёт и опубликует сайт.
-   Его также можно запустить вручную через Actions → Deploy to GitHub Pages.
-4. Адрес публикации появится в Settings → Pages после успешного деплоя.
+Деплой полностью автоматический: workflow `.github/workflows/deploy.yml`
+собирает проект и публикует его при каждом пуше в `main`.
+
+1. В репозитории должен быть выбран источник **Settings → Pages → Build and
+   deployment → Source: GitHub Actions** (или workflow включит его сам через
+   `configure-pages` с `enablement: true`).
+2. Просто запушь ветку `main` — сайт соберётся и опубликуется.
+3. Адрес публикации появится в Settings → Pages после успешного деплоя.
 
 Для проекта `HappyBDay` под аккаунтом `Astf1x` ожидаемый адрес —
-`https://astf1x.github.io/HappyBDay/`. Сборка использует относительные пути,
-поэтому имя репозитория можно менять без правок в настройках Vite.
+`https://astf1x.github.io/HappyBDay/`. Сборка использует относительные пути
+(`base: './'` в `vite.config.js`), поэтому имя репозитория можно менять без
+правок в настройках Vite.
 
 ## Важно
 
