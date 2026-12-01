@@ -1,0 +1,261 @@
+.card-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: clamp(28px, 5vw, 56px) 20px 100px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  padding: clamp(58px, 6vw, 68px) clamp(24px, 4vw, 44px) clamp(26px, 4vw, 40px);
+  background: var(--card-bg-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: -90px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(191, 224, 255, 0.55), transparent 70%);
+  pointer-events: none;
+}
+
+.card__back {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--text-muted);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card__back:hover {
+  color: var(--blue-600);
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateX(-2px);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.profile-photo {
+  width: 132px;
+  height: 132px;
+  padding: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(140deg, #ffffff 0%, #9dccf6 35%, #8fa8f5 65%, #f6dfb0 100%);
+  box-shadow:
+    0 16px 34px rgba(79, 147, 209, 0.24),
+    0 0 0 6px rgba(255, 255, 255, 0.45);
+}
+
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+}
+
+.card__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.card__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.4vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.card__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue-600);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.card__intro {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 58ch;
+  position: relative;
+  z-index: 1;
+}
+
+.card__wishes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.wish-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  padding: 20px 24px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(53, 99, 150, 0.08);
+  cursor: default;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.wish-card::after {
+  content: '“';
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  font-family: var(--font-display);
+  font-size: 4.4rem;
+  line-height: 1;
+  color: rgba(91, 155, 213, 0.12);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .wish-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(53, 99, 150, 0.14);
+  }
+}
+
+.card__hearts {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 4px;
+  opacity: 0.9;
+}
+
+.card__footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .card-screen {
+    padding: 20px 14px 100px;
+  }
+
+  .card {
+    padding: 54px 20px 26px;
+    border-radius: 24px;
+    gap: 16px;
+  }
+
+  .card__header {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .card__header-text {
+    align-items: center;
+  }
+
+  .profile-photo {
+    width: 104px;
+    height: 104px;
+  }
+
+  .card__title {
+    font-size: 1.7rem;
+  }
+
+  .card__intro {
+    text-align: center;
+    font-size: 0.94rem;
+  }
+
+  .wish-card {
+    padding: 17px 18px;
+    font-size: 0.95rem;
+  }
+
+  .card__back {
+    top: 12px;
+    left: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .card__title {
+    font-size: 1.5rem;
+  }
+
+  .profile-photo {
+    width: 92px;
+    height: 92px;
+  }
+}

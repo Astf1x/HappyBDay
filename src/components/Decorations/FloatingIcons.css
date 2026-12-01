@@ -1,0 +1,56 @@
+.floating-icons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Держим декор только в свободных углах: слева сверху и справа снизу
+   живут кнопки «Назад» и музыкальный плеер. */
+.floating-icon {
+  position: absolute;
+  opacity: 0.32;
+  filter: drop-shadow(0 6px 16px rgba(91, 155, 213, 0.18));
+  animation: icon-wobble 3.6s ease-in-out infinite;
+}
+
+.floating-icon--tr {
+  top: 26px;
+  right: 24px;
+  animation-delay: 0.6s;
+}
+
+.floating-icon--bl {
+  bottom: 24px;
+  left: 24px;
+  animation-delay: 1.1s;
+}
+
+@keyframes icon-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(5deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(-5deg) scale(0.95);
+  }
+}
+
+@media (max-width: 640px) {
+  .floating-icon {
+    opacity: 0.22;
+  }
+
+  .floating-icon--bl {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-icon {
+    animation: none;
+  }
+}

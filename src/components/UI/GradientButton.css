@@ -1,0 +1,106 @@
+.gradient-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 34px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+  background: var(--gradient-main);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 10px 28px rgba(79, 147, 209, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.15s ease,
+    filter 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gradient-btn svg {
+  flex-shrink: 0;
+}
+
+.gradient-btn:hover {
+  filter: saturate(1.08);
+  box-shadow:
+    0 14px 34px rgba(79, 147, 209, 0.34),
+    0 0 0 4px rgba(230, 191, 122, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.gradient-btn:active {
+  transform: scale(0.96);
+}
+
+.gradient-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: grayscale(0.2);
+}
+
+/* Мягкий блик */
+.gradient-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.34),
+    transparent
+  );
+  transform: skewX(-18deg);
+  animation: shimmer 3.4s ease-in-out infinite;
+}
+
+.gradient-btn--ghost {
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--blue-700);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 22px rgba(53, 99, 150, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.gradient-btn--ghost:hover {
+  box-shadow: 0 10px 26px rgba(53, 99, 150, 0.18);
+}
+
+.gradient-btn--ghost::after {
+  display: none;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -120%;
+  }
+  55%,
+  100% {
+    left: 140%;
+  }
+}
+
+@media (max-width: 640px) {
+  .gradient-btn {
+    padding: 13px 26px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-btn::after {
+    animation: none;
+  }
+}

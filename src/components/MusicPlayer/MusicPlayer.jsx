@@ -1,0 +1,171 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Music2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react'
+import './MusicPlayer.css'
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
+  const minutes = Math.floor(seconds / 60)
+  const rest = Math.floor(seconds % 60)
+  return `${minutes}:${String(rest).padStart(2, '0')}`
+}
+
+export default function MusicPlayer({ player, title, artist }) {
+  const [expanded, setExpanded] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
+
+  useEffect(() => {
+    if (!player.isPlaying || dismissed) return
+
+    setExpanded(true)
+    // Показываем мини-плеер при старте, но через несколько секунд
+    // сворачиваем в аккуратную кнопку, чтобы не закрывать контент.
+    const timer = setTimeout(() => setExpanded(false), 3500)
+    return () => clearTimeout(timer)
+  }, [dismissed, player.isPlaying])
+
+  if (player.error && !import.meta.env.DEV) return null
+
+  const percent = player.duration
+    ? Math.min(100, (player.currentTime / player.duration) * 100)
+    : 0
+
+  if (!expanded) {
+    return (
+      <motion.button
+        type="button"
+        className={`music-orb ${player.isPlaying ? 'is-playing' : ''}`}
+        onClick={() => {
+          setExpanded(true)
+          setDismissed(false)
+        }}
+        aria-label="Открыть музыкальный плеер"
+        title={`${title} — ${artist}`}
+        initial={{ opacity: 0, scale: 0.8, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ delay: 0.7, type: 'spring', stiffness: 200, damping: 18 }}
+      >
+        <Music2 size={20} />
+        {player.isPlaying && (
+          <span className="music-orb__bars" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
+      </motion.button>
+    )
+  }
+
+  return (
+    <motion.div
+      className="music-player"
+      role="region"
+      aria-label="Музыкальный плеер"
+      initial={{ opacity: 0, y: 14, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.3, ease: 'easeOut' }}
+    >
+      <div
+        className={`music-player__art ${player.isPlaying ? 'is-playing' : ''}`}
+        aria-hidden="true"
+      >
+        {player.isPlaying ? (
+          <span className="music-player__bars">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        ) : (
+          <Music2 size={20} />
+        )}
+      </div>
+
+      <div className="music-player__body">
+        <div className="music-player__top">
+          <div className="music-player__info">
+            <strong>{title}</strong>
+            <span>{artist}</span>
+          </div>
+
+          <button
+            type="button"
+            className="music-player__collapse"
+            onClick={() => {
+              setExpanded(false)
+              setDismissed(true)
+            }}
+            aria-label="Свернуть плеер"
+            title="Свернуть"
+          >
+            <X size={15} />
+          </button>
+        </div>
+
+        {player.error ? (
+          <p className="music-player__error">
+            Файл трека не найден. Положи MP3 в{' '}
+            <code>public/music/ocean-eyes.mp3</code>.
+          </p>
+        ) : (
+          <>
+            <input
+              className="music-player__progress"
+              type="range"
+              min="0"
+              max={player.duration || 0}
+              step="0.1"
+              value={Math.min(player.currentTime, player.duration || 0)}
+              onChange={(event) => player.seek(event.target.value)}
+              style={{ '--progress': `${percent}%` }}
+              aria-label="Позиция трека"
+              disabled={!player.duration}
+            />
+
+            <div className="music-player__bottom">
+              <span className="music-player__time">
+                {formatTime(player.currentTime)}
+              </span>
+
+              <div className="music-player__controls">
+                <button
+                  type="button"
+                  className="music-player__play"
+                  onClick={player.toggle}
+                  aria-label={player.isPlaying ? 'Пауза' : 'Играть'}
+                >
+                  {player.isPlaying ? (
+                    <Pause size={15} fill="currentColor" />
+                  ) : (
+                    <Play size={15} fill="currentColor" />
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  className="music-player__mute"
+                  onClick={player.toggleMute}
+                  aria-label={
+                    player.muted ? 'Включить звук' : 'Выключить звук'
+                  }
+                  aria-pressed={player.muted}
+                >
+                  {player.muted ? (
+                    <VolumeX size={17} />
+                  ) : (
+                    <Volume2 size={17} />
+                  )}
+                </button>
+              </div>
+
+              <span className="music-player__time">
+                {formatTime(player.duration)}
+              </span>
+            </div>
+          </>
+        )}
+      </div>
+    </motion.div>
+  )
+}

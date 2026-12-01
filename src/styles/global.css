@@ -1,0 +1,163 @@
+:root {
+  /* Небесно-голубая палитра */
+  --sky-50: #f4faff;
+  --sky-100: #e9f5ff;
+  --sky-200: #d7ecff;
+  --sky-300: #bfe0ff;
+  --sky-400: #9dccf6;
+  --blue-500: #5b9bd5;
+  --blue-600: #3f7fbe;
+  --blue-700: #2f679e;
+  --periwinkle: #8fa8f5;
+  --lavender: #d9d4ff;
+  --blush: #ffd9e8;
+  --rose: #f7a8c4;
+  --cream: #fffaf2;
+  --gold: #e6bf7a;
+  --gold-deep: #c99a4a;
+  --ink: #263850;
+  --text-primary: var(--ink);
+  --text-muted: #6c7f99;
+
+  /* Стекло и карточки */
+  --card-bg: rgba(255, 255, 255, 0.68);
+  --card-bg-strong: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(139, 190, 235, 0.55);
+  --card-shadow: 0 24px 70px rgba(53, 99, 150, 0.16);
+
+  /* Нежные фоны пожеланий */
+  --wish-blue: #eef8ff;
+  --wish-lavender: #f2f0ff;
+  --wish-blush: #fff1f7;
+  --wish-cream: #fffaee;
+
+  /* Градиенты */
+  --gradient-main: linear-gradient(120deg, #4f93d1 0%, #7c9ff0 48%, #b58fe0 100%);
+  --gradient-soft: linear-gradient(120deg, #eaf6ff 0%, #f2f0ff 55%, #fff1f7 100%);
+  --gradient-gold: linear-gradient(120deg, #e6bf7a, #f6dfb0);
+
+  /* Типографика */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--sky-50);
+}
+
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--sky-50);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  isolation: isolate;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--blue-600);
+}
+
+::selection {
+  background: rgba(143, 168, 245, 0.35);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 3px;
+}
+
+.app-main {
+  position: relative;
+  min-height: 100dvh;
+}
+
+/* Утилита для градиентного текста */
+.gradient-text {
+  background: linear-gradient(105deg, #3f7fbe 0%, #6b8fe8 42%, #9b7ed6 72%, #c98ab8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text--gold {
+  background: linear-gradient(105deg, #c99a4a 0%, #e6bf7a 45%, #f6dfb0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --card-shadow: 0 16px 42px rgba(53, 99, 150, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

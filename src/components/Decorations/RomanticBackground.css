@@ -1,0 +1,225 @@
+.romantic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.romantic-bg__base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 18% 8%, rgba(255, 255, 255, 0.9) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 88% 18%, rgba(217, 212, 255, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255, 217, 232, 0.45) 0%, transparent 70%),
+    linear-gradient(180deg, #f4faff 0%, #e9f5ff 38%, #f6f1ff 72%, #fff6fa 100%);
+}
+
+.romantic-bg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.romantic-bg__blob--1 {
+  width: 44vw;
+  height: 44vw;
+  min-width: 320px;
+  min-height: 320px;
+  top: -14vw;
+  left: -10vw;
+  background: #bfe0ff;
+  animation: romantic-drift-1 24s ease-in-out infinite alternate;
+}
+
+.romantic-bg__blob--2 {
+  width: 38vw;
+  height: 38vw;
+  min-width: 280px;
+  min-height: 280px;
+  bottom: -12vw;
+  right: -8vw;
+  background: #d9d4ff;
+  animation: romantic-drift-2 28s ease-in-out infinite alternate;
+}
+
+.romantic-bg__blob--3 {
+  width: 30vw;
+  height: 30vw;
+  min-width: 240px;
+  min-height: 240px;
+  top: 44%;
+  left: 52%;
+  background: #ffd9e8;
+  opacity: 0.38;
+  animation: romantic-drift-3 26s ease-in-out infinite alternate;
+}
+
+.romantic-bg__blob--4 {
+  width: 26vw;
+  height: 26vw;
+  min-width: 200px;
+  min-height: 200px;
+  top: 8%;
+  right: 22%;
+  background: #f6dfb0;
+  opacity: 0.22;
+  animation: romantic-drift-1 31s ease-in-out infinite alternate-reverse;
+}
+
+.romantic-bg__cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  filter: blur(26px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.romantic-bg__cloud--1 {
+  width: 42vw;
+  height: 13vw;
+  min-width: 320px;
+  min-height: 90px;
+  top: 9%;
+  left: -12%;
+  animation: cloud-drift 34s ease-in-out infinite alternate;
+}
+
+.romantic-bg__cloud--2 {
+  width: 34vw;
+  height: 11vw;
+  min-width: 260px;
+  min-height: 80px;
+  top: 28%;
+  right: -14%;
+  opacity: 0.4;
+  animation: cloud-drift 40s ease-in-out infinite alternate-reverse;
+}
+
+.romantic-bg__cloud--3 {
+  width: 46vw;
+  height: 14vw;
+  min-width: 340px;
+  min-height: 100px;
+  bottom: 6%;
+  left: 10%;
+  opacity: 0.32;
+  animation: cloud-drift 46s ease-in-out infinite alternate;
+}
+
+.romantic-bg__bokeh,
+.romantic-bg__stars {
+  position: absolute;
+  inset: 0;
+}
+
+.romantic-bg__bokeh span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, rgba(191, 224, 255, 0.75) 45%, rgba(143, 168, 245, 0.2) 100%);
+  box-shadow: 0 0 14px rgba(157, 204, 246, 0.55);
+  opacity: 0.55;
+  animation: bokeh-float 9s ease-in-out infinite;
+}
+
+.romantic-bg__stars span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+  opacity: 0.5;
+  animation: star-twinkle 4.5s ease-in-out infinite;
+}
+
+.romantic-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(76, 114, 160, 0.07) 100%);
+}
+
+.romantic-bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+@keyframes romantic-drift-1 {
+  to {
+    transform: translate3d(6vw, 4vw, 0) scale(1.08);
+  }
+}
+
+@keyframes romantic-drift-2 {
+  to {
+    transform: translate3d(-5vw, -3vw, 0) scale(0.94);
+  }
+}
+
+@keyframes romantic-drift-3 {
+  to {
+    transform: translate3d(-4vw, 3vw, 0) scale(1.12);
+  }
+}
+
+@keyframes cloud-drift {
+  to {
+    transform: translate3d(6vw, 1.5vw, 0);
+  }
+}
+
+@keyframes bokeh-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(10px, -22px, 0) scale(1.35);
+    opacity: 0.7;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.15);
+  }
+}
+
+@media (max-width: 640px) {
+  .romantic-bg__blob {
+    filter: blur(54px);
+    opacity: 0.42;
+  }
+
+  .romantic-bg__cloud {
+    filter: blur(20px);
+    opacity: 0.38;
+  }
+
+  .romantic-bg__grain {
+    opacity: 0.025;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .romantic-bg__blob,
+  .romantic-bg__cloud,
+  .romantic-bg__bokeh span,
+  .romantic-bg__stars span {
+    animation: none;
+  }
+}
