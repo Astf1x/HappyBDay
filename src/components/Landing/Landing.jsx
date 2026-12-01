@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
-import { Heart, Mail, Sparkles } from 'lucide-react'
+import { Heart, Mail } from 'lucide-react'
 import { config } from '../../config'
 import GradientButton from '../UI/GradientButton'
+import { SparkleDoodle } from '../Decorations/Doodles'
+import '../Decorations/Doodles.css'
 import './Landing.css'
 
 const container = {
@@ -28,19 +30,6 @@ const photoAnim = {
   },
 }
 
-const floatHeart = {
-  hidden: { scale: 0 },
-  show: (i) => ({
-    scale: 1,
-    transition: {
-      type: 'spring',
-      stiffness: 260,
-      damping: 20,
-      delay: 0.9 + i * 0.12,
-    },
-  }),
-}
-
 export default function Landing({ onOpen }) {
   return (
     <motion.div
@@ -53,7 +42,7 @@ export default function Landing({ onOpen }) {
       <div className="landing__content">
         <div className="landing__left">
           <motion.span className="landing__eyebrow" variants={item}>
-            <Sparkles size={14} />
+            <SparkleDoodle size={17} className="landing__sparkle" />
             {config.hero.eyebrow}
           </motion.span>
 
@@ -64,10 +53,32 @@ export default function Landing({ onOpen }) {
             </span>
           </motion.h1>
 
+          <motion.svg
+            className="landing__underline"
+            viewBox="0 0 260 14"
+            fill="none"
+            variants={item}
+            aria-hidden="true"
+          >
+            <path
+              d="M3 9.2c34-5.4 68-6.9 102-4.6 30 2 60 5.6 89 3.6 22-1.5 43-5.2 63-9.2"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M20 12.4c40-3.2 80-3.6 120-1.2 30 1.8 60 3.6 90 1.2"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              opacity="0.45"
+            />
+          </motion.svg>
+
           <motion.div className="landing__date" variants={item}>
-            <Sparkles size={15} />
+            <SparkleDoodle size={15} className="landing__sparkle" />
             <span>{config.birthdayLabel}</span>
-            <Sparkles size={15} />
+            <SparkleDoodle size={15} className="landing__sparkle" />
           </motion.div>
 
           <motion.span className="landing__subtitle" variants={item}>
@@ -99,24 +110,16 @@ export default function Landing({ onOpen }) {
               <Heart size={14} fill="currentColor" color="currentColor" />
             </div>
 
-            <div className="landing__float-hearts" aria-hidden="true">
-              {[0, 1, 2, 3].map((i) => (
-                <motion.div
-                  key={i}
-                  className={`landing__float-heart landing__float-heart--${i}`}
-                  custom={i}
-                  variants={floatHeart}
-                  initial="hidden"
-                  animate="show"
-                >
-                  <Heart
-                    size={15 + i * 3}
-                    fill={i % 2 ? 'var(--rose)' : 'var(--blue-500)'}
-                    color={i % 2 ? 'var(--rose)' : 'var(--blue-500)'}
-                  />
-                </motion.div>
-              ))}
-            </div>
+            {/* Парные пометки строго по углам рамки: без «уехавших» сердечек. */}
+            <span className="landing__corner landing__corner--tl" aria-hidden="true">
+              <Heart size={15} fill="var(--blue-500)" color="var(--blue-500)" />
+            </span>
+            <span className="landing__corner landing__corner--tr" aria-hidden="true">
+              <Heart size={15} fill="var(--rose)" color="var(--rose)" />
+            </span>
+            <span className="landing__corner landing__corner--br" aria-hidden="true">
+              <SparkleDoodle size={20} className="landing__sparkle" />
+            </span>
           </div>
         </motion.div>
       </div>

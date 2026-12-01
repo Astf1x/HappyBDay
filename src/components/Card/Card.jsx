@@ -43,7 +43,7 @@ export default function Card({ onBack, onNext }) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.45, ease: 'easeOut', delay: 0.15 }}
             >
-              {config.letterTitle} 🎉
+              {config.letterTitle}
             </motion.h2>
             <motion.div
               className="card__date"
@@ -67,7 +67,7 @@ export default function Card({ onBack, onNext }) {
             <WishCard
               key={i}
               text={wish.text}
-              emoji={wish.emoji}
+              doodle={wish.doodle}
               bg={wish.bg}
               delay={0.45 + i * 0.18}
             />

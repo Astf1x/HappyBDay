@@ -49,13 +49,22 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(3.2rem, 6.6vw, 5.4rem);
-  line-height: 0.95;
+  /* Было 0.95 — «хвосты» Happy залезали на Birthday. */
+  line-height: 1.06;
   letter-spacing: -0.03em;
+  row-gap: 0.04em;
 }
 
 .landing__title-accent {
   font-style: italic;
   padding-left: 0.08em;
+}
+
+.landing__underline {
+  display: block;
+  width: min(280px, 64vw);
+  height: auto;
+  margin-top: -2px;
 }
 
 .landing__date {
@@ -116,13 +125,13 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 30%,
-    rgba(157, 204, 246, 0.75),
-    rgba(143, 168, 245, 0.35) 45%,
-    rgba(255, 217, 232, 0.25) 70%,
-    transparent 75%
+    rgba(157, 204, 246, 0.6),
+    rgba(143, 168, 245, 0.28) 45%,
+    rgba(255, 217, 232, 0.2) 70%,
+    transparent 76%
   );
-  filter: blur(26px);
-  opacity: 0.75;
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 .landing__photo-ring {
@@ -165,51 +174,40 @@
   box-shadow: 0 10px 26px rgba(79, 147, 209, 0.28);
 }
 
-.landing__float-hearts {
+.landing__corner {
   position: absolute;
-  inset: -20px;
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: corner-float 5.4s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(79, 147, 209, 0.2));
 }
 
-.landing__float-heart {
-  position: absolute;
-  filter: drop-shadow(0 4px 10px rgba(79, 147, 209, 0.22));
-  animation: heart-glow 3.8s ease-in-out infinite;
-}
-
-.landing__float-heart--0 {
-  top: 12px;
-  left: -8px;
+.landing__corner--tl {
+  top: -4px;
+  left: -6px;
   animation-delay: 0s;
 }
 
-.landing__float-heart--1 {
-  top: -12px;
-  right: 24px;
-  animation-delay: 0.7s;
-}
-
-.landing__float-heart--2 {
-  bottom: 38px;
-  left: -18px;
-  animation-delay: 1.4s;
-}
-
-.landing__float-heart--3 {
-  bottom: 8px;
+.landing__corner--tr {
+  top: 10px;
   right: -10px;
-  animation-delay: 2.1s;
+  animation-delay: 1.3s;
 }
 
-@keyframes heart-glow {
+.landing__corner--br {
+  right: -12px;
+  bottom: 14px;
+  animation-delay: 2.2s;
+}
+
+@keyframes corner-float {
   0%,
   100% {
-    opacity: 0.7;
-    filter: drop-shadow(0 4px 10px rgba(79, 147, 209, 0.18));
+    transform: translateY(0);
   }
   50% {
-    opacity: 1;
-    filter: drop-shadow(0 6px 16px rgba(247, 168, 196, 0.45));
+    transform: translateY(-5px);
   }
 }
 
@@ -262,7 +260,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .landing__float-heart {
+  .landing__corner {
     animation: none;
   }
 }

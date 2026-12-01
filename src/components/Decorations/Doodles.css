@@ -1,0 +1,41 @@
+.doodle {
+  display: block;
+  flex-shrink: 0;
+}
+
+.wish-card__doodle {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: var(--blue-500);
+  opacity: 0.45;
+  transform: rotate(6deg);
+  pointer-events: none;
+}
+
+.wish-card:nth-child(2) .wish-card__doodle {
+  color: var(--periwinkle);
+  transform: rotate(-8deg);
+}
+
+.wish-card:nth-child(3) .wish-card__doodle {
+  color: var(--rose);
+  transform: rotate(7deg);
+}
+
+.landing__sparkle {
+  color: var(--gold-deep);
+  opacity: 0.75;
+}
+
+.landing__underline {
+  width: min(260px, 62vw);
+  height: 14px;
+  margin-top: 2px;
+  color: var(--rose);
+  opacity: 0.7;
+}
+
+.floating-icon .doodle {
+  filter: drop-shadow(0 6px 16px rgba(91, 155, 213, 0.18));
+}

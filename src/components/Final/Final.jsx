@@ -83,7 +83,7 @@ export default function Final({ onBack, onRestart }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
             >
-              И буду любить ещё сильнее.
+              {config.final.burst}
             </motion.p>
           )}
         </AnimatePresence>
@@ -94,7 +94,7 @@ export default function Final({ onBack, onRestart }) {
             className="gradient-btn--ghost"
           >
             <Camera size={18} />
-            Наши фото
+            Твои воспоминания
           </GradientButton>
 
           <GradientButton
@@ -106,7 +106,7 @@ export default function Final({ onBack, onRestart }) {
           </GradientButton>
         </div>
 
-        <p className="final__signature">Сделано с любовью</p>
+        <p className="final__signature">{config.final.signature}</p>
       </motion.div>
 
       {burst && (

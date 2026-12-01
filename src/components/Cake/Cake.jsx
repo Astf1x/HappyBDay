@@ -6,14 +6,15 @@ import GradientButton from '../UI/GradientButton'
 import { celebrate } from '../../utils/celebrate'
 import './Cake.css'
 
-const CANDLE_COLORS = ['#5b9bd5', '#8fa8f5', '#f7a8c4', '#e6bf7a', '#b58fe0']
+const CANDLE_COLORS = ['#8fa8f5', '#f7a8c4', '#e6bf7a', '#b58fe0', '#9dccf6']
 
 // Свечи ставим рядами: так на торте они не сливаются в огненные пятна
 // и каждую из 19 свечей видно отдельно — и на десктопе, и на телефоне.
+// Ширина рядов повторяет овал верхушки: крайние ряды чуть уже центрального.
 const CANDLE_ROWS = [
-  { y: 23, xs: [19, 31.2, 43.4, 55.6, 67.8, 80] },
-  { y: 50, xs: [9, 22.7, 36.3, 50, 63.7, 77.3, 91] },
-  { y: 77, xs: [21, 33.2, 45.4, 57.6, 69.8, 82] },
+  { y: 21, xs: [14.5, 28.7, 42.9, 57.1, 71.3, 85.5] },
+  { y: 50, xs: [6, 20.7, 35.3, 50, 64.7, 79.3, 94] },
+  { y: 79, xs: [14.5, 28.7, 42.9, 57.1, 71.3, 85.5] },
 ]
 
 function buildCandleLayout(count) {
@@ -27,6 +28,27 @@ function buildCandleLayout(count) {
   }
 
   return positions
+}
+
+function SpiderEmblem() {
+  return (
+    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+      <g fill="#181318">
+        <ellipse cx="32" cy="36" rx="7.4" ry="11.6" />
+        <circle cx="32" cy="22" r="5" />
+        <g fill="none" stroke="#181318" strokeWidth="3.2" strokeLinecap="round">
+          <path d="M27 29c-5-1-9-4-12-9" />
+          <path d="M26 34c-6 0-11-2-15-6" />
+          <path d="M26 39c-6 2-11 1-16-2" />
+          <path d="M27 44c-5 3-9 7-11 12" />
+          <path d="M37 29c5-1 9-4 12-9" />
+          <path d="M38 34c6 0 11-2 15-6" />
+          <path d="M38 39c6 2 11 1 16-2" />
+          <path d="M37 44c5 3 9 7 11 12" />
+        </g>
+      </g>
+    </svg>
+  )
 }
 
 export default function Cake({ onBack, onNext }) {
@@ -197,8 +219,8 @@ export default function Cake({ onBack, onNext }) {
           </h2>
           <p className="cake__hint">
             {complete
-              ? 'Все свечи погасли. Желание уже в пути ✨'
-              : 'Проведи по свечам пальцем или зажми левую кнопку мыши и веди курсором. Или нажми кнопку ниже.'}
+              ? 'Все свечи погасли. Желание уже в пути.'
+              : 'Проведи по свечам пальцем или зажми левую кнопку мыши и веди курсором.'}
           </p>
         </header>
 
@@ -213,24 +235,51 @@ export default function Cake({ onBack, onNext }) {
           <div className="cake__cake">
             <div className="cake__plate" aria-hidden="true" />
 
-            <div className="cake__tier cake__tier--bottom" aria-hidden="true">
-              <div className="cake__icing" />
-              <span className="cake__sprinkle cake__sprinkle--1" />
-              <span className="cake__sprinkle cake__sprinkle--2" />
-              <span className="cake__sprinkle cake__sprinkle--3" />
-              <span className="cake__sprinkle cake__sprinkle--4" />
-              <span className="cake__sprinkle cake__sprinkle--5" />
-              <span className="cake__cake-name">{config.name}</span>
-            </div>
+            <div className="cake__tier" aria-hidden="true">
+              <svg
+                className="cake__web"
+                viewBox="0 0 520 150"
+                preserveAspectRatio="none"
+                focusable="false"
+              >
+                <g
+                  fill="none"
+                  stroke="#1b1216"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  opacity="0.26"
+                >
+                  <path d="M260 66 0 8" />
+                  <path d="M260 66 104 0" />
+                  <path d="M260 66 208 0" />
+                  <path d="M260 66 312 0" />
+                  <path d="M260 66 416 0" />
+                  <path d="M260 66 520 8" />
+                  <path d="M260 66 520 142" />
+                  <path d="M260 66 416 150" />
+                  <path d="M260 66 312 150" />
+                  <path d="M260 66 208 150" />
+                  <path d="M260 66 104 150" />
+                  <path d="M260 66 0 142" />
+                  <ellipse cx="260" cy="66" rx="74" ry="40" />
+                  <ellipse cx="260" cy="66" rx="146" ry="78" />
+                  <ellipse cx="260" cy="66" rx="218" ry="116" />
+                  <ellipse cx="260" cy="66" rx="290" ry="154" />
+                </g>
+              </svg>
 
-            <div className="cake__tier cake__tier--top" aria-hidden="true">
-              <div className="cake__icing" />
-              <span className="cake__sprinkle cake__sprinkle--6" />
-              <span className="cake__sprinkle cake__sprinkle--7" />
-              <span className="cake__sprinkle cake__sprinkle--8" />
+              <span className="cake__shine" />
+
+              <span className="cake__emblem">
+                <SpiderEmblem />
+              </span>
+
+              <span className="cake__plaque">{config.name}</span>
             </div>
 
             <div className="cake__top" ref={topRef}>
+              <div className="cake__top-web" aria-hidden="true" />
+
               {layout.map((position, index) => (
                 <button
                   key={index}
@@ -266,8 +315,6 @@ export default function Cake({ onBack, onNext }) {
                 </button>
               ))}
             </div>
-
-            <div className="cake__banner" aria-hidden="true">Happy Birthday</div>
           </div>
 
           <div className="cake__sparkles" aria-hidden="true">
@@ -310,7 +357,7 @@ export default function Cake({ onBack, onNext }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
-              <span className="cake__done-text">Желание загадано ✨</span>
+              <span className="cake__done-text">Желание загадано</span>
               <GradientButton onClick={onNext}>
                 <Mail size={20} />
                 Открыть письмо

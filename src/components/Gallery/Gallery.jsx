@@ -19,15 +19,17 @@ import './Gallery.css'
 
 const INITIAL_ROTATE_X = 2
 const INITIAL_ROTATE_Y = -3
-const MAX_TILT = 18
-const TOUCH_TILT = 12
+const MAX_TILT = 13
+const TOUCH_TILT = 9
 const SWIPE_THRESHOLD = 48
+const GLARE_STEP = 0.012
 
 function Lightbox({ photos, index, sharedIndex, onClose, onPrev, onNext }) {
   const reduceMotion = useReducedMotion()
-  const rotateX = useSpring(INITIAL_ROTATE_X, { stiffness: 180, damping: 18 })
-  const rotateY = useSpring(INITIAL_ROTATE_Y, { stiffness: 180, damping: 18 })
+  const rotateX = useSpring(INITIAL_ROTATE_X, { stiffness: 150, damping: 20 })
+  const rotateY = useSpring(INITIAL_ROTATE_Y, { stiffness: 150, damping: 20 })
   const glareRef = useRef(null)
+  const glarePos = useRef({ x: -1, y: -1 })
   const closeRef = useRef(null)
   const pointerRef = useRef({
     down: false,
@@ -42,6 +44,7 @@ function Lightbox({ photos, index, sharedIndex, onClose, onPrev, onNext }) {
   const resetTilt = useCallback(() => {
     rotateX.set(INITIAL_ROTATE_X)
     rotateY.set(INITIAL_ROTATE_Y)
+    glarePos.current = { x: -1, y: -1 }
     if (glareRef.current) {
       glareRef.current.style.background = 'transparent'
     }
@@ -62,10 +65,20 @@ function Lightbox({ photos, index, sharedIndex, onClose, onPrev, onNext }) {
       rotateX.set(ny * maxTilt)
 
       if (glareRef.current) {
+        const last = glarePos.current
+        // Не перестраиваем градиент на каждый пиксель движения —
+        // это лишний style-recalc при быстром движении курсора.
+        if (
+          Math.abs(px - last.x) < GLARE_STEP &&
+          Math.abs(py - last.y) < GLARE_STEP
+        ) {
+          return
+        }
+        glarePos.current = { x: px, y: py }
         glareRef.current.style.background = `radial-gradient(
           circle at ${px * 100}% ${py * 100}%,
-          rgba(255, 255, 255, 0.3) 0%,
-          rgba(255, 255, 255, 0.1) 40%,
+          rgba(255, 255, 255, 0.28) 0%,
+          rgba(255, 255, 255, 0.09) 40%,
           transparent 70%
         )`
       }
@@ -317,9 +330,9 @@ export default function Gallery({ onBack, onNext }) {
       <header className="gallery__header">
         <span className="gallery__eyebrow">
           <Camera size={14} />
-          Наши моменты
+          Твои моменты
         </span>
-        <h1 className="gallery__title gradient-text">Наши фото</h1>
+        <h1 className="gallery__title gradient-text">Твои воспоминания</h1>
         <p className="gallery__subtitle">
           Самые тёплые кадры. Нажми на любой, чтобы рассмотреть поближе.
         </p>

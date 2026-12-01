@@ -120,7 +120,7 @@ export default function Letter({ onBack, onNext }) {
               >
                 <GradientButton onClick={onNext}>
                   <Camera size={20} />
-                  Наши фото
+                  Твои воспоминания
                 </GradientButton>
               </motion.div>
             </motion.article>

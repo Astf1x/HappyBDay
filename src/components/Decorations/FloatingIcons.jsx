@@ -1,14 +1,15 @@
-import { Cloud, Sparkles } from 'lucide-react'
+import { HeartDoodle, SparkleDoodle } from './Doodles'
 import './FloatingIcons.css'
+import './Doodles.css'
 
 export default function FloatingIcons() {
   return (
     <div className="floating-icons" aria-hidden="true">
       <div className="floating-icon floating-icon--tr">
-        <Sparkles size={36} color="var(--gold-deep)" />
+        <SparkleDoodle size={34} className="floating-icon__gold" />
       </div>
       <div className="floating-icon floating-icon--bl">
-        <Cloud size={38} color="var(--periwinkle)" />
+        <HeartDoodle size={32} className="floating-icon__blue" />
       </div>
     </div>
   )

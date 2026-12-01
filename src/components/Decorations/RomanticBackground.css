@@ -16,99 +16,101 @@
     linear-gradient(180deg, #f4faff 0%, #e9f5ff 38%, #f6f1ff 72%, #fff6fa 100%);
 }
 
+/* Мягкие пятна рисуем самим градиентом, без filter: blur().
+   Большие blur-фильтры на весь экран — главная причина просадки FPS. */
 .romantic-bg__blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.55;
+  pointer-events: none;
+  opacity: 0.85;
   will-change: transform;
 }
 
 .romantic-bg__blob--1 {
-  width: 44vw;
-  height: 44vw;
-  min-width: 320px;
-  min-height: 320px;
-  top: -14vw;
-  left: -10vw;
-  background: #bfe0ff;
+  width: 46vw;
+  height: 46vw;
+  min-width: 340px;
+  min-height: 340px;
+  top: -16vw;
+  left: -12vw;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(191, 224, 255, 0.9) 0%,
+    rgba(191, 224, 255, 0.55) 34%,
+    rgba(191, 224, 255, 0.16) 58%,
+    transparent 74%
+  );
   animation: romantic-drift-1 24s ease-in-out infinite alternate;
 }
 
 .romantic-bg__blob--2 {
-  width: 38vw;
-  height: 38vw;
-  min-width: 280px;
-  min-height: 280px;
-  bottom: -12vw;
-  right: -8vw;
-  background: #d9d4ff;
+  width: 40vw;
+  height: 40vw;
+  min-width: 300px;
+  min-height: 300px;
+  bottom: -14vw;
+  right: -10vw;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(217, 212, 255, 0.85) 0%,
+    rgba(217, 212, 255, 0.5) 36%,
+    rgba(217, 212, 255, 0.14) 60%,
+    transparent 75%
+  );
   animation: romantic-drift-2 28s ease-in-out infinite alternate;
 }
 
 .romantic-bg__blob--3 {
-  width: 30vw;
-  height: 30vw;
-  min-width: 240px;
-  min-height: 240px;
-  top: 44%;
-  left: 52%;
-  background: #ffd9e8;
-  opacity: 0.38;
+  width: 32vw;
+  height: 32vw;
+  min-width: 260px;
+  min-height: 260px;
+  top: 42%;
+  left: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 217, 232, 0.75) 0%,
+    rgba(255, 217, 232, 0.42) 38%,
+    rgba(255, 217, 232, 0.12) 62%,
+    transparent 76%
+  );
   animation: romantic-drift-3 26s ease-in-out infinite alternate;
-}
-
-.romantic-bg__blob--4 {
-  width: 26vw;
-  height: 26vw;
-  min-width: 200px;
-  min-height: 200px;
-  top: 8%;
-  right: 22%;
-  background: #f6dfb0;
-  opacity: 0.22;
-  animation: romantic-drift-1 31s ease-in-out infinite alternate-reverse;
 }
 
 .romantic-bg__cloud {
   position: absolute;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  filter: blur(26px);
-  opacity: 0.55;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.8;
   will-change: transform;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.55) 42%,
+    rgba(255, 255, 255, 0.16) 66%,
+    transparent 78%
+  );
 }
 
 .romantic-bg__cloud--1 {
-  width: 42vw;
-  height: 13vw;
-  min-width: 320px;
-  min-height: 90px;
-  top: 9%;
-  left: -12%;
+  width: 46vw;
+  height: 16vw;
+  min-width: 340px;
+  min-height: 110px;
+  top: 8%;
+  left: -14%;
   animation: cloud-drift 34s ease-in-out infinite alternate;
 }
 
 .romantic-bg__cloud--2 {
-  width: 34vw;
-  height: 11vw;
-  min-width: 260px;
-  min-height: 80px;
-  top: 28%;
-  right: -14%;
-  opacity: 0.4;
+  width: 38vw;
+  height: 13vw;
+  min-width: 280px;
+  min-height: 94px;
+  top: 30%;
+  right: -16%;
+  opacity: 0.62;
   animation: cloud-drift 40s ease-in-out infinite alternate-reverse;
-}
-
-.romantic-bg__cloud--3 {
-  width: 46vw;
-  height: 14vw;
-  min-width: 340px;
-  min-height: 100px;
-  bottom: 6%;
-  left: 10%;
-  opacity: 0.32;
-  animation: cloud-drift 46s ease-in-out infinite alternate;
 }
 
 .romantic-bg__bokeh,
@@ -122,9 +124,9 @@
   display: block;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ffffff 0%, rgba(191, 224, 255, 0.75) 45%, rgba(143, 168, 245, 0.2) 100%);
-  box-shadow: 0 0 14px rgba(157, 204, 246, 0.55);
-  opacity: 0.55;
-  animation: bokeh-float 9s ease-in-out infinite;
+  box-shadow: 0 0 14px rgba(157, 204, 246, 0.45);
+  opacity: 0.5;
+  animation: bokeh-float 10s ease-in-out infinite;
 }
 
 .romantic-bg__stars span {
@@ -134,21 +136,13 @@
   background: #ffffff;
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
   opacity: 0.5;
-  animation: star-twinkle 4.5s ease-in-out infinite;
+  animation: star-twinkle 5s ease-in-out infinite;
 }
 
 .romantic-bg__vignette {
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(76, 114, 160, 0.07) 100%);
-}
-
-.romantic-bg__grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
 @keyframes romantic-drift-1 {
@@ -179,11 +173,11 @@
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.35;
+    opacity: 0.3;
   }
   50% {
     transform: translate3d(10px, -22px, 0) scale(1.35);
-    opacity: 0.7;
+    opacity: 0.65;
   }
 }
 
@@ -201,17 +195,11 @@
 
 @media (max-width: 640px) {
   .romantic-bg__blob {
-    filter: blur(54px);
-    opacity: 0.42;
+    opacity: 0.7;
   }
 
   .romantic-bg__cloud {
-    filter: blur(20px);
-    opacity: 0.38;
-  }
-
-  .romantic-bg__grain {
-    opacity: 0.025;
+    opacity: 0.55;
   }
 }
 

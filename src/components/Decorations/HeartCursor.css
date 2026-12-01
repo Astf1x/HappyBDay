@@ -1,0 +1,46 @@
+.cursor-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Сердечко живёт своей CSS-анимацией: без requestAnimationFrame
+   и без пересчёта координат на каждом кадре. */
+.cursor-heart {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: var(--heart-size);
+  line-height: 1;
+  color: var(--heart-color);
+  transform: translate(-50%, -50%);
+  animation: cursor-heart-rise 1000ms cubic-bezier(0.22, 0.7, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+@keyframes cursor-heart-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55) rotate(-8deg);
+  }
+  18% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--heart-drift)),
+        calc(-50% - 74px)
+      )
+      scale(1.12) rotate(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-hearts {
+    display: none;
+  }
+}

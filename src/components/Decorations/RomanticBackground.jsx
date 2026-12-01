@@ -1,14 +1,14 @@
 import './RomanticBackground.css'
 
-const BOKEH = Array.from({ length: 16 }, (_, i) => ({
+const BOKEH = Array.from({ length: 11 }, (_, i) => ({
   left: `${(i * 37 + 9) % 100}%`,
   top: `${(i * 53 + 13) % 100}%`,
   size: 4 + (i % 4) * 3,
   delay: `${(i % 8) * 0.7}s`,
-  duration: `${7 + (i % 5) * 1.4}s`,
+  duration: `${8 + (i % 5) * 1.6}s`,
 }))
 
-const STARS = Array.from({ length: 22 }, (_, i) => ({
+const STARS = Array.from({ length: 14 }, (_, i) => ({
   left: `${(i * 43 + 5) % 100}%`,
   top: `${(i * 29 + 11) % 100}%`,
   delay: `${(i % 10) * 0.5}s`,
@@ -23,11 +23,9 @@ export default function RomanticBackground() {
       <div className="romantic-bg__blob romantic-bg__blob--1" />
       <div className="romantic-bg__blob romantic-bg__blob--2" />
       <div className="romantic-bg__blob romantic-bg__blob--3" />
-      <div className="romantic-bg__blob romantic-bg__blob--4" />
 
       <div className="romantic-bg__cloud romantic-bg__cloud--1" />
       <div className="romantic-bg__cloud romantic-bg__cloud--2" />
-      <div className="romantic-bg__cloud romantic-bg__cloud--3" />
 
       <div className="romantic-bg__bokeh">
         {BOKEH.map((dot, i) => (
@@ -61,7 +59,6 @@ export default function RomanticBackground() {
       </div>
 
       <div className="romantic-bg__vignette" />
-      <div className="romantic-bg__grain" />
     </div>
   )
 }
